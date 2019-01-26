@@ -58,7 +58,6 @@ Methods
 | --- | --- | --- | 
 | `Finder` | Extend(`ISource` source) | Add new values only | 
 | `TValue` | GetValue(`String` key) | Get value by key and type | 
-| `Type` | GetValueType(`String` key) |  | 
 | `void` | SetValue(`String` key, `Object` value) | Set value of key | 
 | `Finder` | Update(`ISource` source) | Add new and override existing values | 
 

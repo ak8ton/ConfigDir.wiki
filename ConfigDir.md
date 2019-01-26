@@ -18,7 +18,6 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | SetFinder(`Finder` finder) |  | 
 | `void` | Validate(`String` key, `Object` value) | Custom validation | 
 
 

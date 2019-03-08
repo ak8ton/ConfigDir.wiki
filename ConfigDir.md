@@ -50,6 +50,8 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `String` | GetPath(this `Finder` config, `String` lastKay) | Get path string | 
+| `String` | GetSummary(this `Finder` finder, `String` key) | Summary of value by key | 
+| `Type` | GetValueType(this `Finder` finder, `String` key) | Type of value by key | 
 
 
 ## `IArray`
@@ -84,18 +86,12 @@ public interface ConfigDir.ISource
 
 ```
 
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `String` | Description | Source description | 
-
-
 Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `IEnumerable<Object>` | GetAllValues(`String` key) | Get all values by key | 
+| `String` | ToString() | String representation | 
 
 
 ## `SummaryAttribute`

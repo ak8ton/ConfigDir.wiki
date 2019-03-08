@@ -1,3 +1,25 @@
+## `ConfigErrorEventArgs`
+
+Error details
+```csharp
+public class ConfigDir.Data.ConfigErrorEventArgs
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `ConfigException` | Exception | Exception | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `String` | ToString() | String representation | 
+
+
 ## `ConfigEventArgs`
 
 Config event options
@@ -10,8 +32,9 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Type` | ExpectedType | Expected type of value | 
-| `String` | Path | Path of value | 
+| `Finder` | Finder | Finder object | 
+| `String` | Key | Key | 
+| `String` | Path | Path | 
 | `Object` | RawValue | Raw value | 
 | `ISource` | Source | Source of value | 
 | `Object` | Value | Typed value | 
@@ -36,7 +59,7 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `String` | Description | Finder description | 
+| `Type` | ConfigType | Config type | 
 | `String` | Key | Key of Finder in parent Finder | 
 | `IEnumerable<String>` | Keys | List of existing keys | 
 | `Finder` | Parent | Farent Finder | 
@@ -46,10 +69,8 @@ Events
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `ValidateEventHandler` | OnValidate | Validate value event | 
+| `ConfigErrorEventHandler` | OnConfigError | Any config error event | 
 | `ConfigEventHandler` | OnValueFound | Value found error event | 
-| `ConfigEventHandler` | OnValueNotFound | Value not found error event | 
-| `ConfigEventHandler` | OnValueTypeError | Value type casting error event | 
 
 
 Methods

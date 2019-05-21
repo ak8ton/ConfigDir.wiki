@@ -1,5 +1,5 @@
 # ConfigDir
 
-[Auto generated docs](GenHome)
+[Auto generated docs](GeneratedDocs/GenHome)
 
 

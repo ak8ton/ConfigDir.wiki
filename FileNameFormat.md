@@ -23,7 +23,7 @@
 - Base-Config-10.xml
 - Config-0
 - Rus-Config.xml
-- Cobfig
+- Config
 
 
 

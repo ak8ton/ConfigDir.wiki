@@ -1,8 +1,8 @@
 # Привязка к типам
 
-Модель данных конфигурации описывается в коде и включает в себя: структуру конфига, описание параметров, типизацию значений и правила валидации.
-
-
+Модель данных конфигурации описывается в коде и включает в себя: 
+структуру конфига, описание параметров, типизацию значений 
+и правила валидации.
 
 Привязка к типам выполняется через описание
 интерфейса или абстрактного класса
@@ -11,93 +11,79 @@
 
 Привязка к интерфейсу
 
-public interface INames
+```c#
+
+    public interface IMyConfig
+    {
+    	// Только чтение
+        int Option1 { get; }
+        int Option2 { get; }
+        
+        // Чтение и запись
+        string OptionN { get; set;}
+    }
+```
+
+Интерфейс можно наследовать от IConfig 
+если требуется доступ к объекту Finder
+   
+```c#
+public interface IMyConfig : ConfigDir.IConfig
 {
-// Свойства доступные только для чтения
-T Option1 { get; }
-T Option2 { get; }
-
-// Свойства доступные для чтения и записи
-T OptionN { get; set;}
+    decimal Option { get; }
 }
+```
 
-// Интерфейс можно наследовать от IConfig 
-// если требуется доступ к объекту Finder
-public interface IConfigRoot : ConfigDir.IConfig
-{
-T Option1 { get; }
-}
+Привязка в абстрактному классу.
+Класс должен быть унаследован от Config
 
-// Привязка в абстрактному классу
-// Класс должен быть унаследован от Config
+```c#
 public abstract class Services : ConfigDir.Config
 {
-public abstract T Service1 { get; }
-public abstract T Service2 { get; }
-public abstract T Service3 { get; }
-
+    public abstract int Service1 { get; }
+    public abstract int Service2 { get; }
+    public abstract int Service3 { get; }
 }
-
-
+```
 
 ## Поддерживаемые типы значений
 
-как показано выше привязка выполняется к публичным абстрактным свойствам
+Как показано выше привязка выполняется 
+к публичным абстрактным свойствам
 
 ```c#
-T Option { get; }
-// или
-T Option { get; set; }
+    T Option { get; }
+    // или
+    T Option { get; set; }
 ```
 
-  **где T:**
+**где T:**
 
 - вложенный объект конфигурации - интерфейс или абстрактный класс унаследованный от ConfigDir.Config;
-
-- Любой стандартный тип C#;
-- IList<T>, ICollection<T> или IEnumerable<T>;
+- Любой примитивный тип C# (`int`, `long`, `string` ...);
+- Массивы `ConfigDir.IArray<T>`, `IList<T>`, `ICollection<T>` или `IEnumerable<T>`;
 - Класс с конструктором без параметров и публичными свойствами;
-
 - Класс с конструктором с одним параметром типа T;
-
-- Произвольный тип TVALUE при наличии метода TVALUE ConvertTo*(T value).
+- Произвольный тип `TVALUE` при наличии метода `static TVALUE ConvertTo*(T value)`.
 
 ## Валидация значений
+
+В классе можно реализовать кастомную валидацию значений.
 Каждое впервые запрошенное значение будет передано в метод Validate
-Тип значения 
-
-свойства значения которых проверяются 
-
-В классе можно реализовать кастомную валидацию значений
 
 ```c#
 public override void Validate(string key, object value)
 {
-	Console.WriteLine();
-	Console.WriteLine($"Выполняется проверка корректности значения {key} ={value}");
-
-	if (value is string strValue)
-	{
-		if (strValue.Contains("GOOD_CODE"))
-		{
-			Console.WriteLine("Код имеет допустимое значение");
-			return;
-		}
-	}
-
-	throw new Exception("Ошибка валидации значения");
+	// ...
 }
 ```
 
-
-
-
-
 ## Документирование
-
 
 Для документирования параметров используется атрибут Summary
 
-[ConfigDir.Summary("Имена сущьностей. Завият от тестового стенда")]
+```c#
+[ConfigDir.Summary("Имена...")]
 INames Names { get; }
+```
 

@@ -12,54 +12,48 @@
 Привязка к интерфейсу
 
 ```c#
-
-    public interface IMyConfig
-    {
-    	// Только чтение
-        int Option1 { get; }
-        int Option2 { get; }
-        
-        // Чтение и запись
-        string OptionN { get; set;}
-    }
+  public interface IMyConfig
+  {
+  	// Только чтение
+      int Option1 { get; }
+      int Option2 { get; }
+      
+      // Чтение и запись
+      string OptionN { get; set;}
+  }
 ```
 
 Интерфейс можно наследовать от IConfig 
 если требуется доступ к объекту Finder
    
 ```c#
-public interface IMyConfig : ConfigDir.IConfig
-{
-    decimal Option { get; }
-}
+  public interface IMyConfig : ConfigDir.IConfig
+  {
+      decimal Option { get; }
+  }
 ```
 
 Привязка в абстрактному классу.
 Класс должен быть унаследован от Config
 
 ```c#
-public abstract class Services : ConfigDir.Config
-{
-    public abstract int Service1 { get; }
-    public abstract int Service2 { get; }
-    public abstract int Service3 { get; }
-}
+  public abstract class Services : ConfigDir.Config
+  {
+      public abstract int Service1 { get; }
+      public abstract int Service2 { get; }
+      public abstract int Service3 { get; }
+  }
 ```
 
 ## Поддерживаемые типы значений
 
 Как показано выше привязка выполняется 
 к публичным абстрактным свойствам
+`T Option { get; }` или `T Option { get; set; }`
 
-```c#
-    T Option { get; }
-    // или
-    T Option { get; set; }
-```
+**Где T:**
 
-**где T:**
-
-- вложенный объект конфигурации - интерфейс или абстрактный класс унаследованный от ConfigDir.Config;
+- Вложенный объект конфигурации.Абстрактный класс унаследованный от ConfigDir.Config или интерфейс;
 - Любой примитивный тип C# (`int`, `long`, `string` ...);
 - Массивы `ConfigDir.IArray<T>`, `IList<T>`, `ICollection<T>` или `IEnumerable<T>`;
 - Класс с конструктором без параметров и публичными свойствами;
@@ -72,18 +66,18 @@ public abstract class Services : ConfigDir.Config
 Каждое впервые запрошенное значение будет передано в метод Validate
 
 ```c#
-public override void Validate(string key, object value)
-{
-	// ...
-}
+  public override void Validate(string key, object value)
+  {
+      // ...
+  }
 ```
 
 ## Документирование
 
-Для документирования параметров используется атрибут Summary
+Для документирования параметров используется атрибут `Summary`
 
 ```c#
-[ConfigDir.Summary("Имена...")]
-INames Names { get; }
+  [ConfigDir.Summary("Имена...")]
+  IList<string> Names { get; }
 ```
 
